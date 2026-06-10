@@ -16,7 +16,9 @@
       "Bash(git add *)",
       "Bash(git commit -q -m 'V1 — 3D R3F scroll experience \\(pre-video redesign\\) *)",
       "Bash(git tag *)",
-      "Bash(git commit -q -m 'V2 — scroll-scrubbed video backdrops replace 3D canvas *)"
+      "Bash(git commit -q -m 'V2 — scroll-scrubbed video backdrops replace 3D canvas *)",
+      "Bash(sips -g pixelWidth -g pixelHeight \"hero section to 2nd section/ezgif-frame-001.jpg\" \"2nd section to 3rd section/ezgif-frame-001.jpg\")",
+      "Bash(git commit -q -m 'V3 — hero video autoplay + scroll-scrubbed frame sequences *)"
     ]
   }
 }
