@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(claude mcp *)",
+      "Read(//usr/local/bin/**)",
+      "Read(//Users/ashu/.claude/**)",
+      "Read(//Users/ashu/**)",
+      "Bash(ls -la \"Stitch Design\")",
+      "Bash(find . -maxdepth 3 -iname \"*.mp4\" -not -path \"./node_modules/*\")",
+      "Bash(ls public *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -q -m 'V1 — 3D R3F scroll experience \\(pre-video redesign\\) *)",
+      "Bash(git tag *)"
+    ]
+  }
+}

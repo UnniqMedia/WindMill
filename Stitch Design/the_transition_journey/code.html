@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Australia Transition | Energy Evolution Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#c2e8ff",
+                    "on-surface-variant": "#3d484f",
+                    "surface-tint": "#006688",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-primary-container": "#00445c",
+                    "surface-container": "#eceef0",
+                    "electric-blue": "#00B7F1",
+                    "eco-green": "#10B981",
+                    "on-primary-fixed": "#001e2b",
+                    "on-tertiary-container": "#373f53",
+                    "tertiary-fixed": "#dae2fd",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "deep-slate": "#0F172A",
+                    "surface": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary": "#006c49",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-container": "#00714d",
+                    "tertiary-container": "#a2aac3",
+                    "on-surface": "#191c1e",
+                    "background": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#bcc8d0",
+                    "on-primary-fixed-variant": "#004d67",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-tertiary-fixed": "#131b2e",
+                    "warning-orange": "#FA854F",
+                    "inverse-surface": "#2d3133",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#565e74",
+                    "primary-container": "#00b7f1",
+                    "primary": "#006688",
+                    "on-background": "#191c1e",
+                    "secondary-fixed-dim": "#4edea3",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "secondary-container": "#6cf8bb",
+                    "inverse-primary": "#75d1ff",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed-dim": "#75d1ff",
+                    "outline": "#6d7980",
+                    "inverse-on-surface": "#eff1f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "120px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "container-max": "1280px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .scroll-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+        }
+        .sticky-visual {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            transition: opacity 0.8s ease-in-out, transform 1s ease-out;
+        }
+        .active-visual {
+            opacity: 1 !important;
+            transform: scale(1.05) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-deep-slate/70 backdrop-blur-xl border-b border-white/20 dark:border-white/10 shadow-lg shadow-deep-slate/5 h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="font-display-lg text-headline-md font-bold text-deep-slate dark:text-white">
+                Australia Transition
+            </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-electric-blue transition-colors duration-300" href="#">Energy Mix</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-electric-blue transition-colors duration-300" href="#">Infrastructure</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-electric-blue transition-colors duration-300" href="#">Policy</a>
+<a class="font-label-md text-label-md text-electric-blue border-b-2 border-electric-blue pb-1 transition-colors duration-300" href="#">Real-time Data</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-electric-blue transition-colors">search</button>
+<button class="bg-primary text-white px-6 py-2 rounded-full font-label-md text-label-md hover:scale-105 transition-transform duration-200">
+                    Investor Portal
+                </button>
+</div>
+</div>
+</header>
+<main>
+<!-- Progress Indicator -->
+<div class="fixed left-8 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-4">
+<div class="nav-dot w-3 h-3 rounded-full bg-electric-blue ring-4 ring-electric-blue/20" data-target="0"></div>
+<div class="nav-dot w-3 h-3 rounded-full bg-outline-variant" data-target="1"></div>
+<div class="nav-dot w-3 h-3 rounded-full bg-outline-variant" data-target="2"></div>
+<div class="nav-dot w-3 h-3 rounded-full bg-outline-variant" data-target="3"></div>
+<div class="nav-dot w-3 h-3 rounded-full bg-outline-variant" data-target="4"></div>
+</div>
+<!-- Section 1: Intro / Natural Gas Legacy -->
+<section class="scroll-section" id="section-0">
+<div class="sticky-visual active-visual opacity-0 bg-deep-slate">
+<img class="w-full h-full object-cover opacity-50" data-alt="A wide cinematic shot of a modern natural gas extraction facility in the Australian outback during blue hour. The metallic structures are illuminated by warm industrial lights, contrasting against the deep twilight sky and the dusty orange landscape. The style is professional and high-contrast, representing the traditional energy foundation of the nation's grid." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABp59g3-Kiv-gVH6lvS1cC23OjSbGEVceM4YPyAEyhbljGqW2-6gPOPHaPRMiWKkpoq_Kp9Ol3PWdWtsgpycJUC4qLr1CJfXIvvGlDN08yj7iLCoU26SI26190gkxquCWGqDYWiWFplPFAzHFmLkyGr7HctwEmr2P76iebIGG-fK7IxbeWEKKoBCgIzpFSUexNIQqa39dVuBmHWtcNLojdKsIpC1CUMkOs2FtkPgWJ2gYYUxiBGdr6YgXa1hA2LsFdayhPywaMXAk"/>
+</div>
+<div class="container-max mx-auto px-margin-desktop relative z-10">
+<div class="glass-panel p-10 rounded-xl max-w-2xl transform transition-all duration-700">
+<span class="inline-block px-3 py-1 rounded-full bg-warning-orange/10 text-warning-orange font-label-md text-label-md mb-4 uppercase tracking-widest">Foundation Era</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-deep-slate mb-6">Natural Gas Legacy</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                        As a historical cornerstone of Australia's energy exports, natural gas has provided the reliable baseload power required for industrial growth. Transitioning this infrastructure is the first step toward a zero-emissions future.
+                    </p>
+<div class="flex items-center gap-4 text-electric-blue font-label-md">
+<span class="material-symbols-outlined">analytics</span>
+<span>Referencing Infrastructure Document {{DATA:DOCUMENT:DOCUMENT_2}}</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Solar Transformation -->
+<section class="scroll-section" id="section-1">
+<div class="sticky-visual opacity-0 bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A massive solar farm stretching across a pristine Australian desert plateau under a brilliant midday sun. Thousands of sleek blue photovoltaic panels create a repetitive, rhythmic pattern that leads the eye toward the horizon. The lighting is bright and high-key, emphasizing clean energy and the vast potential of the sun-drenched landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYF0nHkIya-GT8MC8ULjsV3L7m3DjJ8X2xsk3sej3eT6f1MANpq0X7Z8Ahc-NtEeMZ81-43IgrHtwGtJvHm5RPkyLoqWpmbSR72DRsN5nTwS_BFgoIpfX8Oi62uusYXTAjZFOe4fgi0FsoHGWfx4KKsDTb3S6p_yRN41CLs3tORjceHPKP07D50_Fk2KvfmHs3qWsqbUW2O0spn4nhA3PIi8u-SIIhk2XJJtIziF6MmZpIO51Q2gZ8BhpQ9kfQR3RCL-9zR2gxmGI"/>
+</div>
+<div class="container-max mx-auto px-margin-desktop relative z-10 flex justify-end">
+<div class="glass-panel p-10 rounded-xl max-w-2xl shadow-xl">
+<span class="inline-block px-3 py-1 rounded-full bg-electric-blue/10 text-electric-blue font-label-md text-label-md mb-4 uppercase tracking-widest">Current Momentum</span>
+<h2 class="font-headline-lg text-headline-lg text-deep-slate mb-6">The Solar Revolution</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                        Australia boasts some of the highest solar radiation levels in the world. Decentralized rooftop solar and utility-scale farms are now leading the daily generation mix, peaking during the midday solar window.
+                    </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-white/50 rounded-lg">
+<div class="text-display-lg text-electric-blue leading-none">35%</div>
+<div class="font-label-md text-on-surface-variant mt-2">Renewable Share</div>
+</div>
+<div class="p-4 bg-white/50 rounded-lg">
+<div class="text-display-lg text-electric-blue leading-none">2.4M</div>
+<div class="font-label-md text-on-surface-variant mt-2">Solar Homes</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Wind Power Grid Integration -->
+<section class="scroll-section" id="section-2">
+<div class="sticky-visual opacity-0 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Graceful white wind turbines rotating slowly atop rolling green hills in coastal Victoria, Australia. The sky is filled with soft, wispy clouds and a pale blue hue, creating a serene and breezy atmosphere. The scene highlights the marriage of high-technology engineering with natural landscapes, symbolizing constant energy flow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhLydf2I9mllm0iCu-5BlxVXTPmdXrNI9kkGHnK05EJZh9qh3qR1TcbKUzSUmixDoCOkSeLA8jsFyd3atlFRlkW6hjVNCjJSMMPMOTEbX1FwMNiD5AaSmQYEPyFZHl6_8kblu58idlBbl-xWYXN8gfP0XjV8UJ1Xr95CVqbIuWu8iSL4VyEcrVc62U034a4nE8qLNYy-77qMkK_De4Tjj0EYrbEhPNMsxhE6Udbg9-rvnfYjvyQB2qCNnw-R2e8ZZmXtuBwiRbPQk"/>
+</div>
+<div class="container-max mx-auto px-margin-desktop relative z-10">
+<div class="glass-panel p-10 rounded-xl max-w-2xl">
+<span class="inline-block px-3 py-1 rounded-full bg-eco-green/10 text-eco-green font-label-md text-label-md mb-4 uppercase tracking-widest">Steady Baselines</span>
+<h2 class="font-headline-lg text-headline-lg text-deep-slate mb-6">Wind Power Frontiers</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Offshore and onshore wind projects provide the critical nighttime generation that complements solar. Australia's southern coastlines offer some of the most consistent wind corridors globally.
+                    </p>
+<div class="mt-8 flex gap-6">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl text-eco-green" style="font-variation-settings: 'FILL' 1;">air</span>
+<span class="font-label-md mt-2">12GW Capacity</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl text-eco-green" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-md mt-2">Grid Ready</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Hydrogen Export Potential -->
+<section class="scroll-section" id="section-3">
+<div class="sticky-visual opacity-0 bg-deep-slate">
+<img class="w-full h-full object-cover opacity-80" data-alt="A futuristic green hydrogen production plant with large, glowing turquoise pipes and spherical storage tanks. The lighting is cool-toned and laboratory-clean, with soft neon accents reflecting off polished metallic surfaces. The aesthetic is ultra-modern and visionary, representing the future of Australia as a global renewable energy exporter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtra8B6rWd_Rux_eVtG4GWlyAeISdpXaZZMzG16ABzI9uQjMgW-Y8bfCgbWKvW25zG-bcatQNAA-QfZ739JMlpqGTaSKbFj0SUuKbwtgoXvEreiOeL3hUMvxPWMBEFGUX3mdu7hQwpLd7aqo9t-Vf1IfxJVi9eYif_1MHbCzil16Hnj1leXNktOwHYYn7QkGwka_6eoQowVSeEyDgJhtHyMWrdaKE8FkF4VnpJqO1ixf2k7Y4aF4wFFriUXX1rgd8KW8Sk4lpnN8o"/>
+</div>
+<div class="container-max mx-auto px-margin-desktop relative z-10 flex justify-center">
+<div class="glass-panel p-12 rounded-xl max-w-3xl text-center">
+<span class="inline-block px-3 py-1 rounded-full bg-electric-blue text-white font-label-md text-label-md mb-4 uppercase tracking-widest">Future Horizon</span>
+<h2 class="font-headline-lg text-headline-lg text-deep-slate mb-6">Green Hydrogen Superpower</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                        By leveraging excess solar and wind power, Australia is positioning itself as the "Energy Hub of Asia," converting clean electrons into green hydrogen for export and heavy industry decarbonization.
+                    </p>
+<button class="bg-deep-slate text-white px-8 py-4 rounded-xl font-headline-md hover:bg-electric-blue transition-all transform hover:-translate-y-1">
+                        View Export Strategy
+                    </button>
+</div>
+</div>
+</section>
+<!-- Section 5: The Integrated Future -->
+<section class="scroll-section" id="section-4">
+<div class="sticky-visual opacity-0 bg-surface">
+<img class="w-full h-full object-cover" data-alt="A bento-grid style visualization of Australia's future energy grid, combining smart cities, high-speed rail, and renewable hubs into a single cohesive ecosystem. The lighting is warm and optimistic, featuring a sunrise over a modernized urban landscape. The visual style is crisp, technical, and full of life, representing a completed transition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUT9aWiN5BGypamU49s5DWrNWoBDuKxcougOSJEkBuEwQ94T1yEdQkmizORvxsUTIcx8yFAwrGSVk3fBWyGFMu1QIBtrOYtlgIIgCku9G1QpMkeSzL_3clEqgyQJXyoC_qrHT6cJwDcVLtBL3oK4X3wGsF5kRIgoxywZ4OaNOOkJLdU7EBrS1O6oB7X5BIqUXel9M7JvGnpYhN7GpzmWkxbDZrWZOuA51Ob3t3V-hiaiIzxfQI-_YSNdQpw_OWFhcY4tS2OvSsd7w"/>
+</div>
+<div class="container-max mx-auto px-margin-desktop relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel p-8 rounded-xl col-span-2">
+<h2 class="font-headline-lg text-headline-lg text-deep-slate mb-4">A Vision Realized</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">The transition from gas to renewables is more than an infrastructure upgrade; it is a total reimagining of the Australian economy. Integrated data-driven management ensures stability, affordability, and sustainability.</p>
+</div>
+<div class="glass-panel p-8 rounded-xl bg-electric-blue text-white">
+<div class="text-headline-md mb-2">2050 Goal</div>
+<div class="text-display-lg-mobile font-bold">NET ZERO</div>
+<p class="font-label-md mt-4">Committed legislated target across all states and territories.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-slate dark:bg-surface-container-lowest w-full mt-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-md font-bold text-white dark:text-deep-slate mb-6 md:mb-0">
+                Australia Transition
+            </div>
+<div class="flex gap-8 mb-6 md:mb-0">
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Accessibility</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Contact</a>
+</div>
+<div class="font-body-md text-body-md text-surface-variant/60 text-center md:text-right">
+                © 2024 Australia Transition Portal. Powering a sustainable future.
+            </div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.scroll-section');
+            const visuals = document.querySelectorAll('.sticky-visual');
+            const dots = document.querySelectorAll('.nav-dot');
+
+            const observerOptions = {
+                root: null,
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const index = entry.target.id.split('-')[1];
+                        
+                        // Update Visuals
+                        visuals.forEach((vis, i) => {
+                            if (i == index) {
+                                vis.classList.add('active-visual');
+                                vis.style.opacity = '1';
+                            } else {
+                                vis.classList.remove('active-visual');
+                                vis.style.opacity = '0';
+                            }
+                        });
+
+                        // Update Dots
+                        dots.forEach((dot, i) => {
+                            if (i == index) {
+                                dot.classList.add('bg-electric-blue', 'ring-4', 'ring-electric-blue/20');
+                                dot.classList.remove('bg-outline-variant');
+                            } else {
+                                dot.classList.remove('bg-electric-blue', 'ring-4', 'ring-electric-blue/20');
+                                dot.classList.add('bg-outline-variant');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+
+            // Dot Click Navigation
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const targetId = `section-${dot.getAttribute('data-target')}`;
+                    document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+
+        // Atmospheric Micro-interaction for Glass Panels
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mousemove', (e) => {
+                const rect = panel.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                panel.style.setProperty('--mouse-x', `${x}px`);
+                panel.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Subtle tilt effect
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 50;
+                const rotateY = (centerX - x) / 50;
+                
+                panel.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+
+            panel.addEventListener('mouseleave', () => {
+                panel.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#c2e8ff",
+            "on-surface-variant": "#3d484f",
+            "surface-tint": "#006688",
+            "on-tertiary-fixed-variant": "#3f465c",
+            "on-primary-container": "#00445c",
+            "surface-container": "#eceef0",
+            "electric-blue": "#00B7F1",
+            "eco-green": "#10B981",
+            "on-primary-fixed": "#001e2b",
+            "on-tertiary-container": "#373f53",
+            "tertiary-fixed": "#dae2fd",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "deep-slate": "#0F172A",
+            "surface": "#f7f9fb",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f6",
+            "secondary": "#006c49",
+            "surface-container-high": "#e6e8ea",
+            "surface-container-highest": "#e0e3e5",
+            "surface-bright": "#f7f9fb",
+            "on-secondary-container": "#00714d",
+            "tertiary-container": "#a2aac3",
+            "on-surface": "#191c1e",
+            "background": "#f7f9fb",
+            "surface-variant": "#e0e3e5",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#bcc8d0",
+            "on-primary-fixed-variant": "#004d67",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary-fixed": "#131b2e",
+            "warning-orange": "#FA854F",
+            "inverse-surface": "#2d3133",
+            "surface-dim": "#d8dadc",
+            "secondary-fixed": "#6ffbbe",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "tertiary": "#565e74",
+            "primary-container": "#00b7f1",
+            "primary": "#006688",
+            "on-background": "#191c1e",
+            "secondary-fixed-dim": "#4edea3",
+            "tertiary-fixed-dim": "#bec6e0",
+            "secondary-container": "#6cf8bb",
+            "inverse-primary": "#75d1ff",
+            "on-secondary-fixed": "#002113",
+            "primary-fixed-dim": "#75d1ff",
+            "outline": "#6d7980",
+            "inverse-on-surface": "#eff1f3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "section-gap": "120px",
+            "margin-mobile": "16px",
+            "base": "8px",
+            "container-max": "1280px",
+            "margin-desktop": "64px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "display-lg": ["Montserrat"],
+            "headline-md": ["Montserrat"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Montserrat"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Montserrat"]
+          },
+          "fontSize": {
+            "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0px 8px 32px rgba(15, 23, 42, 0.04);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .glass-card:hover {
+      transform: translateY(-8px);
+    }
+    .energy-stage {
+      background: radial-gradient(circle at center, rgba(0, 183, 241, 0.08) 0%, transparent 70%);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen">
+<!-- TopNavBar Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-deep-slate/70 backdrop-blur-xl border-b border-white/20 shadow-lg shadow-deep-slate/5 h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="font-display-lg text-headline-md font-bold text-deep-slate">Australia Transition</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-electric-blue transition-colors duration-300" href="#">Energy Mix</a>
+<a class="font-label-md text-label-md text-electric-blue border-b-2 border-electric-blue pb-1" href="#">Infrastructure</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-electric-blue transition-colors duration-300" href="#">Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-electric-blue transition-colors duration-300" href="#">Real-time Data</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search infrastructure..." type="text"/>
+</div>
+<button class="scale-105 transition-transform duration-200 bg-primary px-6 py-2.5 rounded-full text-white font-label-md text-label-md hover:bg-primary-container">
+          Investor Portal
+        </button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap max-w-container-max mx-auto px-margin-desktop">
+<!-- Hero Header -->
+<header class="mb-16 max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-eco-green/10 text-eco-green rounded-full mb-6">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-label-md text-label-md">2030 SUSTAINABILITY ROADMAP</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-deep-slate mb-6">Sustainable Solutions Grid</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Strategically accelerating Australia’s transition to a low-carbon economy through high-impact energy infrastructure initiatives and advanced technological integration.
+      </p>
+</header>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Wind Turbine Card (Large) -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl glass-card p-8 energy-stage">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-deep-slate mb-4">Offshore Wind Frontiers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+              Harnessing the high-velocity maritime winds of the Bass Strait. This initiative represents a $12B capital investment, projected to power 1.2 million homes while generating 3,000 regional engineering jobs.
+            </p>
+</div>
+<div class="mt-12 flex items-center gap-4">
+<span class="material-symbols-outlined text-eco-green" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="font-label-md text-label-md text-deep-slate">8.2 GW Projected Capacity</span>
+</div>
+</div>
+<!-- Interactive 3D Mockup Container -->
+<div class="absolute top-0 right-0 w-1/2 h-full pointer-events-none transition-transform duration-700 group-hover:scale-110">
+<img alt="Wind Turbine" class="w-full h-full object-cover mix-blend-multiply opacity-40 rounded-l-full" data-alt="A futuristic, sleek white offshore wind turbine standing majestically in the middle of a deep blue ocean under a bright, high-key sky. The scene is rendered in a clean, professional architectural style with soft ambient occlusion and electric blue highlights reflecting off the water. The mood is visionary and technologically advanced, with a pristine, airy corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvjG8Hl5o5PjmzxTuJ-kM9iT5kWAxuHQKeNl4T_hpCXvbYQwGPPoeuJwnu6npFXHZof0mOVILLndrAuGGy-sjJjDmOTnvPrxYrETYljPBN5dn4YZsA2M_wY8gV-duvxBOoqLm-CFCWbGi8fGa2VnUOIffMFDUlKm4YDi2giA7kIBjZdPdYPa_k2jGvda-W4AAIu5jXZql2TdhHkgmHAtLC3ygtHMo6kMsLTDivzXYO1HH1jPG-xeX6xmZI0kNRAStUV9d2goqxgKE"/>
+<div class="absolute inset-0 bg-gradient-to-l from-transparent to-white/70"></div>
+</div>
+</div>
+<!-- Solar Array Card (Square) -->
+<div class="md:col-span-4 group glass-card p-8 energy-stage">
+<div class="flex flex-col h-full">
+<div class="bg-primary/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-electric-blue">solar_power</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-slate mb-3">Solar Precincts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Converting semi-arid landscapes into high-efficiency energy clusters using bifacial PV technology.
+          </p>
+<div class="mt-auto pt-6 border-t border-outline-variant/30">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-eco-green">94% Grid Stability</span>
+<span class="material-symbols-outlined text-deep-slate">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hydrogen Plant Card (Square) -->
+<div class="md:col-span-4 group glass-card p-8 energy-stage">
+<div class="flex flex-col h-full">
+<div class="bg-eco-green/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-eco-green">factory</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-slate mb-3">Green Hydrogen Hubs</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Electrolysis facilities powered by 100% renewables, targeting export markets in Japan and South Korea.
+          </p>
+<div class="mt-auto pt-6 border-t border-outline-variant/30">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-eco-green">Zero Emission Export</span>
+<span class="material-symbols-outlined text-deep-slate">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Visualization Card (Long) -->
+<div class="md:col-span-8 glass-card overflow-hidden">
+<div class="flex flex-col md:flex-row h-full">
+<div class="p-8 md:w-1/2 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md text-deep-slate mb-4">Economic Integration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+              Real-time monitoring of energy price stabilization across the National Electricity Market (NEM) as storage capacity scales.
+            </p>
+<div class="flex gap-4">
+<div class="flex flex-col">
+<span class="font-display-lg text-[32px] text-electric-blue">-18%</span>
+<span class="font-label-md text-label-md text-outline">Wholesale Cost</span>
+</div>
+<div class="w-px h-12 bg-outline-variant mx-2"></div>
+<div class="flex flex-col">
+<span class="font-display-lg text-[32px] text-eco-green">+12k</span>
+<span class="font-label-md text-label-md text-outline">Green Jobs</span>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 bg-deep-slate p-8 flex items-end relative">
+<!-- Simulated Spline Chart -->
+<div class="w-full h-32 flex items-end gap-1">
+<div class="bg-electric-blue w-full h-1/4 rounded-t-sm opacity-40"></div>
+<div class="bg-electric-blue w-full h-1/3 rounded-t-sm opacity-50"></div>
+<div class="bg-electric-blue w-full h-1/2 rounded-t-sm opacity-60"></div>
+<div class="bg-electric-blue w-full h-2/3 rounded-t-sm opacity-70"></div>
+<div class="bg-eco-green w-full h-3/4 rounded-t-sm"></div>
+<div class="bg-eco-green w-full h-full rounded-t-sm"></div>
+<div class="bg-eco-green w-full h-[85%] rounded-t-sm"></div>
+</div>
+<div class="absolute top-8 right-8">
+<span class="font-label-md text-label-md text-white/60">Live Projection</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Call to Action Section -->
+<section class="mt-section-gap bg-deep-slate rounded-xl p-12 relative overflow-hidden">
+<div class="relative z-10 text-center max-w-2xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-white mb-6">Contribute to the Grid</h2>
+<p class="font-body-md text-body-md text-white/70 mb-10">
+          Partner with us to deploy large-scale renewable assets and shape the decarbonized economy of Australia. Our investment portal is now open for Q3 infrastructure rounds.
+        </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-electric-blue text-white font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-primary-container transition-all">Explore Opportunities</button>
+<button class="bg-transparent border border-white/20 text-white font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-white/10 transition-all">Download Roadmap</button>
+</div>
+</div>
+<!-- Background Ambient Glow -->
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-electric-blue opacity-10 rounded-full blur-[120px]"></div>
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-eco-green opacity-10 rounded-full blur-[120px]"></div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-deep-slate dark:bg-surface-container-lowest w-full border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="mb-8 md:mb-0">
+<div class="font-display-lg text-headline-md font-bold text-white dark:text-deep-slate mb-4">Australia Transition</div>
+<p class="font-body-md text-body-md text-surface-variant/60">© 2024 Australia Transition Portal. Powering a sustainable future.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Accessibility</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Contact</a>
+</div>
+<div class="mt-8 md:mt-0 flex gap-4">
+<button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-all">
+<span class="material-symbols-outlined text-sm">share</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interaction for cards
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // Simple fade-in animation logic
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.glass-card').forEach(el => {
+      el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+      observer.observe(el);
+    });
+  </script>
+</body></html>

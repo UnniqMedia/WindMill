@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Australia Transition | Impact Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .data-gradient {
+            background: radial-gradient(circle at center, rgba(0, 183, 241, 0.05) 0%, transparent 70%);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#c2e8ff",
+                        "on-surface-variant": "#3d484f",
+                        "surface-tint": "#006688",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#00445c",
+                        "surface-container": "#eceef0",
+                        "electric-blue": "#00B7F1",
+                        "eco-green": "#10B981",
+                        "on-primary-fixed": "#001e2b",
+                        "on-tertiary-container": "#373f53",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "deep-slate": "#0F172A",
+                        "surface": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#006c49",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-container": "#a2aac3",
+                        "on-surface": "#191c1e",
+                        "background": "#f7f9fb",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bcc8d0",
+                        "on-primary-fixed-variant": "#004d67",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-fixed": "#131b2e",
+                        "warning-orange": "#FA854F",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#565e74",
+                        "primary-container": "#00b7f1",
+                        "primary": "#006688",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "secondary-container": "#6cf8bb",
+                        "inverse-primary": "#75d1ff",
+                        "on-secondary-fixed": "#002113",
+                        "primary-fixed-dim": "#75d1ff",
+                        "outline": "#6d7980",
+                        "inverse-on-surface": "#eff1f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-electric-blue selection:text-white overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-lg shadow-deep-slate/5 h-20">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-full">
+<div class="flex items-center gap-8">
+<a class="font-display-lg text-headline-md font-bold text-deep-slate" href="#">Australia Transition</a>
+<div class="hidden md:flex gap-6">
+<a class="font-label-md text-label-md text-electric-blue border-b-2 border-electric-blue pb-1" href="#">Real-time Data</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-electric-blue transition-colors duration-300" href="#">Energy Mix</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-electric-blue transition-colors duration-300" href="#">Infrastructure</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-electric-blue transition-colors duration-300" href="#">Policy</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/30">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48 ml-2" placeholder="Search data points..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md transition-transform duration-200 active:scale-95 shadow-md shadow-primary/20">Investor Portal</button>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Dashboard Section -->
+<section class="relative min-h-[600px] flex items-center pt-16 overflow-hidden">
+<div class="absolute inset-0 z-0 data-gradient"></div>
+<div class="max-w-container-max mx-auto px-margin-desktop w-full grid grid-cols-12 gap-gutter relative z-10">
+<div class="col-span-12 lg:col-span-6 flex flex-col justify-center">
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full mb-6 w-fit">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-md text-label-md uppercase">Live Grid Status: Stable</span>
+</div>
+<h1 class="font-display-lg text-display-lg mb-6 text-deep-slate leading-tight">
+                        Impact <span class="text-electric-blue">Dashboard</span>
+</h1>
+<p class="font-body-lg text-body-lg text-outline max-w-xl mb-10">
+                        Real-time visualization of Australia's journey toward a zero-emission future. Tracking every gigawatt, economic shift, and carbon metric with precision.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<div class="glass-card p-6 rounded-xl flex-1 min-w-[200px]">
+<span class="font-label-md text-label-md text-outline block mb-2">Total Clean Generation</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-headline-lg text-deep-slate" id="counter-gen">42.8</span>
+<span class="text-electric-blue font-bold">%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-4">
+<div class="bg-electric-blue h-full rounded-full w-[42.8%]"></div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex-1 min-w-[200px]">
+<span class="font-label-md text-label-md text-outline block mb-2">Emissions Target Progress</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-headline-lg text-deep-slate" id="counter-emit">68.2</span>
+<span class="text-eco-green font-bold">%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-4">
+<div class="bg-eco-green h-full rounded-full w-[68.2%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3D Visualization Placeholder Space -->
+<div class="col-span-12 lg:col-span-6 flex items-center justify-center relative">
+<div class="relative w-full aspect-square max-w-[550px] group">
+<div class="absolute inset-0 bg-electric-blue/10 rounded-full blur-[80px] group-hover:bg-electric-blue/20 transition-all duration-700"></div>
+<img alt="Interactive 3D Australia Energy Grid" class="relative z-10 w-full h-full object-contain drop-shadow-2xl animate-pulse-slow" src="https://lh3.googleusercontent.com/aida/AP1WRLvjlK6nh6lL25EBmlhJELyhgNGiEidbS64lm4altgzD7yLA3TT-UEMdltS2BNOzzLrZEUniTf3zvFymRDxo1hwmPva8X0ojVi0JVofLvizjFjHj6KnT6rrSilZd_8AHKpHIxBEmw0wexwi_1BYdAkfhp0LA7a2SelrS3V6zdYF0Z-SCDTq0cPsd7T4vMYFriBI_ZnlTBCQELDmWoczugxfPJYLNZ5ZEd4rc8otog1nBZAEXFr44xY47x9Q"/>
+<!-- Floating Data Points -->
+<div class="absolute top-[20%] right-[10%] z-20 glass-card p-3 rounded-lg flex items-center gap-3 animate-bounce shadow-xl">
+<div class="w-2 h-2 rounded-full bg-eco-green"></div>
+<span class="font-label-md text-label-md text-deep-slate">Wind Hub Beta</span>
+</div>
+<div class="absolute bottom-[30%] left-[5%] z-20 glass-card p-3 rounded-lg flex items-center gap-3 animate-bounce shadow-xl" style="animation-delay: 1s;">
+<div class="w-2 h-2 rounded-full bg-electric-blue"></div>
+<span class="font-label-md text-label-md text-deep-slate">Solar Array Alpha</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Statistics -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-deep-slate mb-4">Core Performance Indicators</h2>
+<p class="font-body-md text-body-md text-outline max-w-2xl">A granular breakdown of Australia's economic and environmental transition metrics across multiple sectors.</p>
+</div>
+<button class="flex items-center gap-2 font-label-md text-label-md text-electric-blue hover:underline">
+                    Download Full Report <span class="material-symbols-outlined">download</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 grid-rows-2 gap-gutter h-auto lg:h-[600px]">
+<!-- Large Market Cap Card -->
+<div class="md:col-span-2 md:row-span-2 bg-white rounded-xl shadow-sm border border-surface-container-highest p-8 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-md text-label-md text-outline uppercase">Economic Contribution</span>
+<span class="bg-eco-green/10 text-eco-green px-3 py-1 rounded-full text-[12px] font-bold">+12.4% YoY</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-deep-slate mb-2">Sustainable Investment Growth</h3>
+<p class="font-body-md text-body-md text-outline mb-8">Green energy capital inflow has exceeded forecasts for Q3 2024, driven by federal policy incentives.</p>
+</div>
+<div class="relative h-48 w-full">
+<!-- Chart Mockup -->
+<div class="absolute bottom-0 w-full h-full flex items-end gap-2">
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[40%] transition-all hover:h-[45%] hover:bg-electric-blue/40"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[55%] transition-all hover:h-[60%] hover:bg-electric-blue/40"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[48%] transition-all hover:h-[53%] hover:bg-electric-blue/40"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-lg h-[70%] transition-all hover:h-[75%] hover:bg-electric-blue/40"></div>
+<div class="flex-1 bg-electric-blue rounded-t-lg h-[85%] transition-all hover:h-[90%]"></div>
+<div class="flex-1 bg-eco-green rounded-t-lg h-[95%] transition-all hover:h-[100%]"></div>
+</div>
+</div>
+</div>
+<!-- Emissions Card -->
+<div class="bg-deep-slate rounded-xl p-6 text-white flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-eco-green" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="text-[12px] font-bold">LIVE METRIC</span>
+</div>
+<div>
+<span class="font-display-lg text-headline-lg block mb-1">1.2k</span>
+<span class="font-label-md text-label-md text-surface-variant/60">Tons CO2 Avoided / hr</span>
+</div>
+</div>
+<!-- Job Creation Card -->
+<div class="bg-white rounded-xl shadow-sm border border-surface-container-highest p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+<span class="font-label-md text-label-md text-outline uppercase">Job Market</span>
+<div>
+<span class="font-display-lg text-headline-lg text-deep-slate block mb-1">142k</span>
+<span class="font-label-md text-label-md text-outline">New Technical Roles</span>
+</div>
+</div>
+<!-- Resource Allocation -->
+<div class="md:col-span-2 lg:col-span-1 bg-surface-container-low rounded-xl p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+<span class="font-label-md text-label-md text-outline uppercase">Grid Storage</span>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md text-deep-slate">Battery Hubs</span>
+<span class="font-bold">64%</span>
+</div>
+<div class="w-full bg-white h-2 rounded-full overflow-hidden">
+<div class="bg-electric-blue h-full w-[64%]"></div>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-body-md text-body-md text-deep-slate">Hydro Reserve</span>
+<span class="font-bold">22%</span>
+</div>
+<div class="w-full bg-white h-2 rounded-full overflow-hidden">
+<div class="bg-warning-orange h-full w-[22%]"></div>
+</div>
+</div>
+</div>
+<!-- News Update -->
+<div class="bg-electric-blue rounded-xl p-6 text-white flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<div>
+<h4 class="font-headline-md text-body-lg font-bold mb-2">New Offshore Wind Legislation</h4>
+<p class="text-[14px] opacity-80">Passed by Parliament to accelerate Gippsland projects.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Detailed View -->
+<section class="bg-white border-y border-surface-container-highest py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 lg:col-span-5">
+<h2 class="font-headline-lg text-headline-lg text-deep-slate mb-6">Real-time Energy Mix</h2>
+<p class="font-body-md text-body-md text-outline mb-8">
+                        Our dynamic tracker monitors the national energy market (NEM) every 5 minutes. As coal and gas assets are decommissioned, renewable penetration increases—stabilized by vast storage infrastructure.
+                    </p>
+<ul class="space-y-6">
+<li class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-electric-blue group-hover:bg-electric-blue group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">wb_sunny</span>
+</div>
+<div>
+<h4 class="font-bold text-deep-slate">Solar PV (Utility + Rooftop)</h4>
+<p class="text-label-md text-outline">Contributing 18.5GW during peak hours.</p>
+</div>
+</li>
+<li class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-eco-green group-hover:bg-eco-green group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">air</span>
+</div>
+<div>
+<h4 class="font-bold text-deep-slate">Wind Generation</h4>
+<p class="text-label-md text-outline">Steady 12.2GW baseline with coastal gusts.</p>
+</div>
+</li>
+<li class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-warning-orange group-hover:bg-warning-orange group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">factory</span>
+</div>
+<div>
+<h4 class="font-bold text-deep-slate">Fossil Fuel (Decommissioning)</h4>
+<p class="text-label-md text-outline">Down 4.2% since previous quarter.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-7 mt-12 lg:mt-0">
+<div class="glass-card p-8 rounded-2xl shadow-xl overflow-hidden relative">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-headline-md text-deep-slate">Live Network Flow</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-md text-outline">VIC</span>
+<span class="px-3 py-1 rounded-full bg-electric-blue/10 text-electric-blue text-label-md font-bold">NSW</span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-label-md text-outline">QLD</span>
+</div>
+</div>
+<div class="space-y-8">
+<div class="relative h-24 w-full bg-surface-container-low rounded-xl flex items-center px-6 group overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-electric-blue/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[3000ms] linear"></div>
+<div class="flex-1">
+<span class="block text-[12px] font-bold text-outline">VIC-NSW INTERCONNECTOR</span>
+<span class="text-headline-md font-display-lg text-deep-slate">2,450 MW</span>
+</div>
+<span class="material-symbols-outlined text-electric-blue animate-pulse">trending_flat</span>
+</div>
+<div class="relative h-24 w-full bg-surface-container-low rounded-xl flex items-center px-6 group overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-eco-green/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[3000ms] linear"></div>
+<div class="flex-1">
+<span class="block text-[12px] font-bold text-outline">NSW-QLD INTERCONNECTOR</span>
+<span class="text-headline-md font-display-lg text-deep-slate">1,120 MW</span>
+</div>
+<span class="material-symbols-outlined text-eco-green animate-pulse">trending_flat</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-variant flex justify-around">
+<div class="text-center">
+<span class="block text-label-md text-outline uppercase mb-1">System Frequency</span>
+<span class="text-body-lg font-bold text-deep-slate">50.02 Hz</span>
+</div>
+<div class="text-center">
+<span class="block text-label-md text-outline uppercase mb-1">Current Demand</span>
+<span class="text-body-lg font-bold text-deep-slate">24.8 GW</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-deep-slate text-eco-green w-full">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12">
+<div class="mb-8 md:mb-0">
+<a class="font-display-lg text-headline-md font-bold text-white block mb-2" href="#">Australia Transition</a>
+<p class="font-body-md text-body-md text-surface-variant/60 max-w-sm">
+                    © 2024 Australia Transition Portal. Powering a sustainable future through data-driven transparency.
+                </p>
+</div>
+<div class="flex flex-col md:items-end gap-6">
+<nav class="flex flex-wrap gap-6 justify-center md:justify-end">
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Accessibility</a>
+<a class="font-label-md text-label-md text-surface-variant/60 hover:text-white transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-surface-variant/20 flex items-center justify-center hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-white text-[20px]">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-surface-variant/20 flex items-center justify-center hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-white text-[20px]">public</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple counter animation
+        function animateCounter(id, target, decimals = 1) {
+            const el = document.getElementById(id);
+            let current = 0;
+            const duration = 2000;
+            const steps = 60;
+            const increment = target / steps;
+            const stepDuration = duration / steps;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.innerText = target.toFixed(decimals);
+                    clearInterval(timer);
+                } else {
+                    el.innerText = current.toFixed(decimals);
+                }
+            }, stepDuration);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            animateCounter('counter-gen', 42.8);
+            animateCounter('counter-emit', 68.2);
+        });
+    </script>
+</body></html>
