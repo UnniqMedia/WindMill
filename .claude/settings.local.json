@@ -15,7 +15,8 @@
       "Bash(git init *)",
       "Bash(git add *)",
       "Bash(git commit -q -m 'V1 — 3D R3F scroll experience \\(pre-video redesign\\) *)",
-      "Bash(git tag *)"
+      "Bash(git tag *)",
+      "Bash(git commit -q -m 'V2 — scroll-scrubbed video backdrops replace 3D canvas *)"
     ]
   }
 }

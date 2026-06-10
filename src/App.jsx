@@ -1,5 +1,6 @@
 import { Wind } from 'lucide-react'
-import SceneEngine from './components/3d/SceneEngine'
+// V1 3D engine (tagged `v1` in git): import SceneEngine from './components/3d/SceneEngine'
+import VideoScrollEngine from './components/video/VideoScrollEngine'
 import Navbar from './components/ui/Navbar'
 import NavDots from './components/ui/NavDots'
 import Hero from './components/sections/Hero'
@@ -13,8 +14,8 @@ function App() {
 
   return (
     <>
-      {/* Fixed, full-bleed 3D canvas — content scrolls over it */}
-      <SceneEngine />
+      {/* Fixed, full-bleed video backdrop — scroll scrubs through the clips */}
+      <VideoScrollEngine />
 
       <Navbar activeSection={activeSection} />
       <NavDots activeSection={activeSection} />
